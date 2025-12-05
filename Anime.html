@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="eng">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+    <title>THE GRAND THEATER - Noir et Jaune</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        :root {
+            --noir: #000000;
+            --noir-clair: #1a1a1a;
+            --jaune: #FFD700;
+            --jaune-fonce: #FFA500;
+            --blanc: #ffffff;
+            --gris: #333333;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 3;
+            padding-top: 10px;
+        }
+
+        hr {
+            opacity: 50%;
+          
+        }
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 2
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  color: #fbfaf7;
+  text-decoration: none;
+  font-weight: bold;
+ 
+}
+.menu ul li {
+      position: relative; 
+    }
+.menu ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: transparent;
+      list-style: none;
+      padding: 10px 0;
+      border-radius: 5px;
+      min-width: 150px;
+    }
+    .menu ul li ul li {
+      width: 100%;
+    }
+
+    .menu ul li ul li a {
+      display: block;
+    padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu ul li ul li a:hover {
+      background-color: rgba(247, 201, 16, 0.204);
+      color: #b4920b;
+      border-radius: 9px;
+    }
+    .menu ul li:hover > ul {
+      display: block;
+    }
+    .menu-logo a {
+  color: #a07204;
+ font-family: senzel;
+  font-size: 30px;
+  border-radius: 5px;
+  
+}
+.menu-logo a:hover{
+  color: gold;
+}
+
+        .video-container {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: left;
+            max-width: 600px;
+            margin: 150px 50px;
+            color: var(--blanc);
+        }
+
+        .content h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--jaune);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: var(--jaune);
+            color: var(--noir);
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--jaune-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .animes-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--jaune);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--jaune);
+            margin: 0.5rem auto;
+        }
+
+        .animes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .anime-card {
+            background-color: var(--noir-clair);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gris);
+              
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+            border-color: var(--jaune);
+        }
+
+        .anime-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+         .anime-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .anime-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .anime-card:hover .anime-image img {
+            transform: scale(1.1);
+        }
+
+        .anime-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--jaune);
+            color: var(--noir);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .anime-content {
+            padding: 1.5rem;
+        }
+
+        .anime-title {
+            color: var(--jaune);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .anime-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .anime-synopsis {
+            margin-bottom: 1.5rem;
+            color: #ccc;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .anime-synopsis.expanded {
+            -webkit-line-clamp: unset;
+        }
+
+        .anime-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background-color: var(--gris);
+            color: var(--blanc);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .tag.primary {
+            background-color: var(--jaune);
+            color: var(--noir);
+            font-weight: bold;
+        }
+
+        .read-more-btn {
+            background: var(--jaune);
+            color: var(--noir);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 10px 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .read-more-btn:hover {
+            background: var(--jaune-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .read-more-btn i {
+            transition: transform 0.3s;
+        }
+
+        .read-more-btn.expanded i {
+            transform: rotate(180deg);
+        }
+
+        footer {
+            background-color: var(--noir-clair);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--jaune);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--jaune);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .footer-column{
+          color: var(--text);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--jaune);
+        }
+         .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gris);
+            border-radius: 50%;
+            color: var(--jaune);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--jaune);
+            color: var(--noir);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid var(--gris);
+            color: var(--blanc);
+            font-size: 0.9rem;
+        }
+        
+        .movie-poster {
+            
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+              width: 100%;
+            height: 350px;
+          
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .menu ul {
+                margin-top: 1rem;
+                gap: 20px;
+            }
+
+            .content {
+                margin: 120px 20px;
+                text-align: center;
+            }
+
+            .content h2 {
+                font-size: 2.5rem;
+            }
+
+            .animes-section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero" >
+        <nav class="menu">
+              <div  class="menu-logo">
+        <a href="index.html">THE GRAND THEATER</a>
+        </div>
+        <div class="nav-links">
+            <ul>
+                <li><a href="#films">☰</a>
+                    <ul>
+                        <li><a href="Drama.html">Drame</a></li>
+                        <li><a href="Comedie.html">Comédie</a></li>
+                        <li><a href="Horror.html">Horror</a></li>
+                        <li><a href="Action.html">Action</a></li>
+                        <li><a href="Anime.html">Anime</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        </div>
+        <hr>
+    </header>
+
+    <div class="video-container" id="header">
+        <video autoplay muted loop>
+            <source
+                src="WhatsApp Video 2025-12-01 at 20.28.54.mp4"type="video/mp4">
+            Votre navigateur ne supporte pas la balise vidéo.
+        </video>
+        <div class="content">
+            <h2>Attack On Titan</h2>
+            <div class="anime-details">
+                <span class="detail-item">Action</span>
+                <span class="detail-item">2020</span>
+                <span class="detail-item">2h00min</span>
+                <span class="detail-item">Tous publics</span>
+            </div><br>
+            <p>Attack on Titan: Chronicle est un film d'action et d'horreur dramatique qui condense l'épopée des trois premières saisons de l'anime.</p>
+        </div>
+    </div>
+
+    <section class="animes-section">
+        <h2 class="section-title">NOS ANIMES PRÉFÉRÉS</h2>
+        <div class="animes-grid">
+
+            <div class="anime-card">
+                <div class="anime-image">
+                    <img src="AIMG.jpeg" alt="Attack on Titan" class="movie-poster">
+                    <div class="anime-rating">9.0</div>
+                </div>
+                <div class="anime-content">
+                    <h3 class="anime-title">ATTACK ON TITAN: Chronicle</h3>
+                    <div class="anime-info">
+                        <span>2020</span>
+                        <div class="animme-duration">2h</div>
+                        <span>prix : 100 dh</span>
+                    </div>
+                    <p class="anime-synopsis" id="synopsis-1">Un monde en apocalypse où les derniers humains survivent, assiégés par des Titans mangeurs d'hommes. L'histoire suit le combat désespéré de jeunes soldats, menés par Eren, qui découvrent que certains d'entre eux peuvent se transformer en Titans. Leurs luttes révèlent une vérité bien plus sombre : une guerre fratricide entre deux nations humaines, utilisant les Titans comme armes.</p>
+                    <div class="anime-tags">
+                        <span class="tag primary">Action</span>
+                        <span class="tag">Horreur</span>
+                        <span class="tag">Fantasy</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(1)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="anime-card">
+                <div class="anime-image">
+                    <img src="yyy.jpg"alt="Demon Slayer" class="movie-poster">
+                    <div class="anime-rating">8.7</div>
+                </div>
+                <div class="anime-content">
+                    <h3 class="anime-title">Demon Slayer</h3>
+                    <div class="anime-info">
+                        <span>2020</span>
+                        <span>1h56min</span>
+                        <span>prix : 80 dh</span>
+                    </div>
+                    <p class="anime-synopsis" id="synopsis-2">Tanjiro Kamado, un jeune garçon dont la famille a été
+                        massacrée par des démons, devient un pourfendeur de démons pour venger sa famille et sauver
+                        sa sœur transformée en démon.</p>
+                    <div class="anime-tags">
+                        <span class="tag primary">Action</span>
+                        <span class="tag">Fantasy</span>
+                        <span class="tag">Aventure</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(2)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="anime-card">
+                <div class="anime-image">
+                    <img src="AN.jpeg" alt="Death Note" class="movie-poster">
+                    <div class="anime-rating">8.6</div>
+                </div>
+                <div class="anime-content">
+                    <h3 class="anime-title">Death Note</h3>
+                    <div class="anime-info">
+                        <span>2007</span>
+                        <span>1h32min</span>
+                        <span>prix : 50 dh</span>
+                    </div>
+                    <p class="anime-synopsis" id="synopsis-3">Light Yagami, un lycéen surdoué, découvre un
+                        carnet surnaturel capable de tuer quiconque dont le nom est écrit dedans. Il décide
+                        d'utiliser ce pouvoir pour éliminer les criminels et créer un monde parfait.</p>
+                    <div class="anime-tags">
+                        <span class="tag primary">Mystère</span>
+                        <span class="tag">Psychologique</span>
+                        <span class="tag">Surnaturel</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(3)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="anime-card">
+                <div class="anime-image">
+                    <img src="imA.jpeg" alt="Bleach" class="movie-poster">
+                    <div class="anime-rating">8.4</div>
+                </div>
+                <div class="anime-content">
+                    <h3 class="anime-title">Bleach Movie 1: Memories of Nobody</h3>
+                    <div class="anime-info">
+                        <span>2006</span>
+                        <span>57min</span>
+                        <span>prix : 60 dh</span>
+                    </div>
+                    <p class="anime-synopsis" id="synopsis-4">Lorsque des âmes inconnues, les "Dark Ones", attaquent le monde des vivants, Ichigo et Rukia font équipe avec une mystérieuse Shinigami nommée Senna. Ils découvrent que ces esprits sont liés à un plan visant à détruire la frontière entre les mondes. Leur combat les conduit à protéger Senna, dont la véritable identité est la clé pour empêcher une catastrophe dimensionnelle.</p>
+                    <div class="anime-tags">
+                        <span class="tag primary">Action</span>
+                        <span class="tag">Comédie</span>
+                        <span class="tag">Super-héros</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(4)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="anime-card">
+                <div class="anime-image">
+                    <img src="IMG.jpeg"
+                        alt="Hunter x Hunter" class="movie-poster">
+                    <div class="anime-rating">8.7</div>
+                </div>
+                <div class="anime-content">
+                    <h3 class="anime-title">Hunter x Hunter 1: Phantom Rouge</h3>
+                    <div class="anime-info">
+                        <span>2013</span>
+                        <span>1h36min</span>
+                        <span>prix : 60 dh</span>
+                    </div>
+                    <p class="anime-synopsis" id="synopsis-5">Gon et Kirua partent enquêter lorsque les yeux écarlates de Kurapika sont volés. Ils affrontent Omokage, un ancien ennemi lié au passé de Kurapika. Le film révèle des traumatismes du passé et mène à un combat pour récupérer les précieux yeux.</p>
+                    <div class="anime-tags">
+                        <span class="tag primary">Action</span>
+                        <span class="tag">Comédie</span>
+                        <span class="tag">Parodie</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(5)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>THE GRAND THEATER</h3>
+                <p>L'alliance parfaite entre élégance et énergie pour des créations qui marquent les esprits.</p><br>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">ig</a>
+                    <a href="#" class="social-icon">wh</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>LIENS RAPIDES</h3>
+                <ul class="footer-links">
+                    <li><a href="#header">Accueil</a></li>
+                    <li><a href="#films">Films</a></li>
+                    <li><a href="#trend">Trend</a></li>
+                    <li><a href="#week">This Week</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>CONTACT</h3>
+                <ul class="footer-links">
+                    <li>123 Rue du Cinéma</li>
+                    <li>40000 Marrakech, Maroc</li>
+                    <li>+212716403072</li>
+                    <li>contact@grandtheater.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 THE GRAND THEATER. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSynopsis(id) {
+            const synopsis = document.getElementById('synopsis-' + id);
+            const button = document.querySelector('button[onclick="toggleSynopsis(' + id + ')"]');
+
+            synopsis.classList.toggle('expanded');
+            button.classList.toggle('expanded');
+
+            if (synopsis.classList.contains('expanded')) {
+                button.innerHTML = 'Voir moins <i class="fas fa-chevron-up"></i>';
+            } else {
+                button.innerHTML = 'Voir plus <i class="fas fa-chevron-down"></i>';
+            }
+        }
+    </script>
+</body>
+
+</html>

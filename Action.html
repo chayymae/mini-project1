@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cenima-Action movies</title>
+ 
+    <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #000000;
+    color: #f1f1f1;
+    line-height: 1.6;
+}
+
+:root {
+    --noir: #000000;
+    --noir-clair: #1a1a1a;
+    --blanc-casse: #ffd17b;
+    --blanc-casse-fonce: #f9ce7e;
+    --blanc: #ffffff;
+    --gris: #333333;
+}
+
+header {
+    position:fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 3;
+    padding-top: 10px;
+}
+
+hr {
+    opacity: 50%;
+    
+}
+.video-container {
+  position: relative; 
+  height: 100vh; 
+  width: 100%;
+  overflow: hidden; 
+     }
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 2
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  color: #fbfaf7;
+  text-decoration: none;
+  font-weight: bold;
+ 
+}
+.menu a:hover{
+    color: #a07204;
+}
+
+
+.menu ul li {
+      position: relative; 
+    }
+.menu ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: transparent;
+      list-style: none;
+      padding: 10px 0;
+      border-radius: 5px;
+      min-width: 150px;
+    }
+    .menu ul li ul li {
+      width: 100%;
+    }
+
+    .menu ul li ul li a {
+      display: block;
+    padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu ul li ul li a:hover {
+      background-color: rgba(247, 201, 16, 0.204);
+      color: #b4920b;
+      border-radius: 9px;
+    }
+    .menu ul li:hover > ul {
+      display: block;
+    }
+    .menu-logo a {
+  color: #a07204;
+ font-family: senzel;
+  font-size: 30px;
+  border-radius: 5px;
+  
+}
+.menu-logo a:hover{
+  color: gold;
+}
+
+.hero-container {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--noir);
+    display: flex;
+    align-items: center;
+    padding: 150px 50px 50px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: left; 
+  max-width: 600px;
+    margin: 400px 20px;
+}
+
+.content h1 {
+  font-size: 1.2rem;
+  font-weight: bolder;
+  margin-bottom: 1px;
+  color:rgb(163, 50, 163)
+}
+.content p{
+    margin-bottom: 30px;
+}
+.content a {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 1rem;
+  margin-bottom: 40px;
+}
+.content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.video-container {
+  position: relative; 
+  height: 100vh; 
+  width: 100%;
+  overflow: hidden; 
+ }
+
+.video-container video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: -1; 
+}
+
+.btn {
+    background: var(--blanc-casse);
+    color: var(--noir);
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: var(--blanc-casse-fonce);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.action-section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--blanc-casse);
+    font-size: 2.5rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--blanc-casse);
+    margin: 0.5rem auto;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 2rem;
+}
+
+.action-card {
+    background-color: var(--noir-clair);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--gris);
+}
+
+.action-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+    border-color: var(--blanc-casse);
+}
+
+.action-image {
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+}
+
+.action-image img {
+    width: 100%;
+    height:100%;
+    object-fit: cover;
+    transition: transform 2.5s;
+}
+
+.action-card:hover .action-image img {
+    transform: scale(1.1);
+}
+
+
+.action-content {
+    padding: 1.5rem;
+}
+
+.action-title {
+    color: var(--blanc-casse);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.action-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.action-synopsis {
+    margin-bottom: 1.5rem;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.action-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    background-color: var(--gris);
+    color: var(--blanc);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.tag.primary {
+    background-color: var(--blanc-casse);
+    color: var(--noir);
+    font-weight: bold;
+}
+
+footer {
+    background-color: var(--noir-clair);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 2px solid var(--blanc-casse);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    color: var(--blanc-casse);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--blanc);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--blanc-casse);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--noir);
+    border-radius: 50%;
+    color: var(--blanc-casse);
+    text-decoration: none;
+    transition: all 0.3s;
+    overflow: hidden;
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.social-icon:hover {
+    background-color: var(--blanc-casse);
+    color: var(--noir);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    padding-top: 2rem;
+    border-top: 1px solid var(--gris);
+    color: var(--blanc);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .menu ul {
+        margin-top: 1rem;
+        gap: 20px;
+    }
+
+    .hero-container {
+        padding: 120px 20px 30px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .content {
+        text-align: center;
+    }
+
+    .content h2 {
+        font-size: 2.5rem;
+    }
+
+    .animes-section {
+        padding: 3rem 1rem;
+    }
+}
+
+
+.action-section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--blanc-casse);
+    font-size: 2.5rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--blanc-casse);
+    margin: 0.5rem auto;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.action-card {
+    background-color: var(--noir-clair);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--gris);
+}
+
+.action-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+    border-color: var(--blanc-casse);
+}
+
+.action-image {
+    height: 450px;
+    overflow: hidden;
+    position: relative;
+}
+
+.action-image img {
+    width: 100%;
+    height:100%;
+    object-fit: cover;
+    transition: transform 2.5s;
+}
+
+.action-card:hover .action-image img {
+    transform: scale(1.1);
+}
+
+.action-rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--blanc-casse);
+    color: var(--noir);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.action-content {
+    padding: 1.5rem;
+}
+
+.action-title {
+    color: var(--blanc-casse);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.action-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.action-synopsis {
+    margin-bottom: 1.5rem;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.action-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tag {
+    background-color: var(--gris);
+    color: var(--blanc);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.tag.primary {
+    background-color: var(--blanc-casse);
+    color: var(--noir);
+    font-weight: bold;
+}
+
+footer {
+    background-color: var(--noir-clair);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 2px solid var(--blanc-casse);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+    color: var(--blanc-casse);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: var(--blanc);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--blanc-casse);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--noir);
+    border-radius: 50%;
+    color: var(--blanc-casse);
+    text-decoration: none;
+    transition: all 0.3s;
+    overflow: hidden;
+}
+
+.social-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.social-icon:hover {
+    background-color: var(--blanc-casse);
+    color: var(--noir);
+    transform: translateY(-3px);
+}
+
+.copyright {
+    padding-top: 2rem;
+    border-top: 1px solid var(--gris);
+    color: var(--blanc);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .menu ul {
+        margin-top: 1rem;
+        gap: 20px;
+    }
+
+    .hero-container {
+        padding: 120px 20px 30px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .content {
+        text-align: center;
+    }
+
+    .content h2 {
+        font-size: 2.5rem;
+    }
+
+    .animes-section {
+        padding: 3rem 1rem;
+    }
+}   
+    </style>
+</head>
+
+<body>
+
+<header class="hero">
+    <nav class="menu">
+        <div  class="menu-logo">
+        <a href="index.html">THE GRAND THEATER</a>
+        </div>
+        <div class="nav-links"></div>
+        <ul>
+            <li><a href="#films"> ☰ </a>
+                <ul>
+                    <li><a href="Drama.html">Drama</a></li>
+                    <li><a href="Comedie.html">Comedie</a></li>
+                    <li><a href="Horror.html">Horror</a></li>
+                    <li><a href="Action.html">Action</a></li>
+                    <li><a href="Anime.html">Anime</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    </div>
+    <hr>
+</header>
+
+<div class="video-container">
+    <video autoplay muted loop>
+        <source src="Video Project.mp4" type="video/mp4">
+    </video>
+    <div class="content">
+        <h1>The Wrath of Man</h1>
+        <p>
+            L’un des meilleurs films de cette année et a connu un grand succès
+            dans nos salles de cinéma.Il se distingue par une histoire captivante et une performance.
+        </p>
+        <a href="#films" class="btn">DÉCOUVRIR NOS FILMS</a>
+    </div>
+</div>
+
+<section id="films" class="action-section">
+    <h2 class="section-title">NOS FILMS D'ACTION PRÉFÉRÉS</h2>
+
+    <div class="action-grid">
+
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.pmnbzAV8vcoBhO5uBNCWRgHaK-?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mulan">
+            </div>
+            <div class="action-content">
+                <h3 class="action-title">Mulan</h3>
+                <div class="action-info">
+                    <span>2020</span>
+                    <span>115 min</span>
+                </div>
+                <p class="action-synopsis">
+                    Le film Mulan raconte l’histoire courageuse d’une jeune femme chinoise qui se déguise en homme pour rejoindre l’armée et protéger son pays.
+                    Une épopée palpitante mêlant action et bravoure, mettant en valeur la force de la détermination et l’esprit héroïque.
+                </p>
+                <div class="action-tags">
+                    <span class="tag primary">99 DH</span>
+                </div>
+                <a href="#" class="btn">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://flxt.tmsimg.com/assets/p11929016_v_v11_bd.jpg" alt="13 Hours">
+            </div>
+            <div class="action-content">
+                <h3 class="action-title">13 Hours: The Secret Soldiers of Benghazi</h3>
+                <div class="action-info">
+                    <span>2016</span>
+                    <span>144 min</span>
+                </div>
+                <p class="action-synopsis">
+                    Le film 13 Hours: The Secret Soldiers of Benghazi raconte l’histoire de six soldats d’élite qui ont courageusement défendu le complexe américain à Benghazi.
+                    C’est un film de guerre captivant qui met en valeur le courage et le sacrifice au cœur du chaos et du danger.
+                </p>
+                <div class="action-tags">
+                    <span class="tag primary">97 DH</span>
+                </div>
+                <a href="#" class="btn">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.8SBBy55s_-2U49et4cmSWwHaKu?cb=ucfimg2&ucfimg=1&w=500&h=724&rs=1&pid=ImgDetMain&o=7&rm=3" alt="The Wrath of Man">
+            </div>
+            <div class="action-content">
+                <h3 class="action-title">The Wrath of Man</h3>
+                <div class="action-info">
+                    <span>2021</span>
+                    <span>119 min</span>
+                </div>
+                <p class="action-synopsis">
+                    Le film The Wrath of Man suit l’histoire d’un homme mystérieux qui rejoint une société de transport de fonds pour venger la perte d’un être cher.
+                   C’est un film d’action captivant mêlant suspense et intensité avec un style percutant.
+                </p>
+                <div class="action-tags">
+                    <span class="tag primary">100 DH</span>
+                </div>
+                <a href="#" class="btn">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.XA_tS78D6I6jPqe1o-OkFAHaKj?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fast and Furious">
+            </div>
+            <div class="action-content">
+                <h3 class="action-title">Fast and Furious Presents</h3>
+                <div class="action-info">
+                    <span>2019</span>
+                    <span>137 min</span>
+                </div>
+                <p class="action-synopsis">
+                   Le film Fast & Furious Presents: Hobbs & Shaw  offre une aventure palpitante où l’agent Hobbs et son ancien rival Shaw doivent unir leurs forces pour affronter un ennemi surhumain menaçant l’humanité.
+                   Le film propose un mélange dynamique d’action, de poursuites et d’humour dans un style spectaculaire et divertissant.
+                </p>
+                <div class="action-tags">
+                    <span class="tag primary">99 DH</span>
+                </div>
+                <a href="#" class="btn">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.HkJ0Y6TfsOM2Pe-U6SEdqAHaJ4?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tomb Raider">
+            </div>
+            <div class="action-content">
+                <h3 class="action-title">Tomb Raider</h3>
+                <div class="action-info">
+                    <span>2018</span>
+                    <span>118 min</span>
+                </div>
+                <p class="action-synopsis">
+                   Le film Tomb Raider retrace le voyage de Lara Croft, une jeune aventurière déterminée qui part à la recherche de son père disparu.<br>
+                   Un film rempli d’aventure, d’action et de suspense, porté par l’esprit courageux et captivant de son héroïne.
+                </p>
+                <div class="action-tags">
+                    <span class="tag primary">100 DH</span>
+                </div>
+                <a href="#" class="btn">Voir les détails</a>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <div class="action-image">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.XwzYn6U0IbvXsNajuU1wEAHaLH?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="American Sniper">
+            </div>
+            <div class="action-content">
+                <h3 class="action-title">American Sniper</h3>
+                <div class="action-info">
+                    <span>2014</span>
+                    <span>132 min</span>
+                </div>
+                <p class="action-synopsis">
+                    Le film American Sniper raconte l’histoire du tireur d’élite Chris Kyle et son combat entre son devoir militaire et sa vie personnelle.
+                    C’est un film de guerre dramatique qui met en lumière les effets psychologiques du conflit sur l’individu et la famille.
+                </p>
+                <div class="action-tags">
+                    <span class="tag primary">87 DH</span>
+                </div>
+                <a href="#" class="btn">Voir les détails</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>THE GRAND THEATER</h3>
+            <p>L'alliance parfaite entre élégance et énergie pour des créations qui marquent les esprits.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">in</a>
+                <a href="#" class="social-icon">ig</a>
+                <a href="#" class="social-icon">wh</a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>LIENS RAPIDES</h3>
+            <ul class="footer-links">
+                <li><a href="#acceuil">Accueil</a></li>
+                <li><a href="#films">Films</a></li>
+                <li><a href="#trend">Trend</a></li>
+                <li><a href="#week">This Week</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>CONTACT</h3>
+            <ul class="footer-links">
+                <li>123 Rue du Cinéma</li>
+                <li>75000 Paris, France</li>
+                <li>+33 1 23 45 67 89</li>
+                <li>contact@grandtheater.com</li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2023 THE GRAND THEATER. Tous droits réservés.</p>
+    </div>
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="eng">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+    <title>THE GRAND THEATER - Noir et Jaune</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        :root {
+            --noir: #000000;
+            --noir-clair: #1a1a1a;
+            --jaune: #FFD700;
+            --jaune-fonce: #FFA500;
+            --blanc: #ffffff;
+            --gris: #333333;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 3;
+            padding-top: 10px;
+        }
+
+        hr {
+            opacity: 50%;
+        }
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 2
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  color: #fbfaf7;
+  text-decoration: none;
+  font-weight: bold;
+ 
+}
+.menu ul li {
+      position: relative; 
+    }
+.menu ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: transparent;
+      list-style: none;
+      padding: 10px 0;
+      border-radius: 5px;
+      min-width: 150px;
+    }
+    .menu ul li ul li {
+      width: 100%;
+    }
+
+    .menu ul li ul li a {
+      display: block;
+    padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu ul li ul li a:hover {
+      background-color: rgba(247, 201, 16, 0.204);
+      color: #b4920b;
+      border-radius: 9px;
+    }
+    .menu ul li:hover > ul {
+      display: block;
+    }
+    .menu-logo a {
+  color: #a07204;
+ font-family: senzel;
+  font-size: 30px;
+  border-radius: 5px;
+  
+}
+.menu-logo a:hover{
+  color: gold;
+}
+     
+
+        .video-container {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            text-align: left;
+            max-width: 600px;
+            margin: 150px 50px;
+            color: var(--blanc);
+        }
+
+        .content h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--jaune);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: var(--jaune);
+            color: var(--noir);
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--jaune-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .drama-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--jaune);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--jaune);
+            margin: 0.5rem auto;
+        }
+
+        .drama-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .drama-card {
+            background-color: var(--noir-clair);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gris);
+        }
+
+        .drama-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+            border-color: var(--jaune);
+        }
+
+        .drama-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+         .drama-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .drama-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .drama-card:hover .anime-image img {
+            transform: scale(1.1);
+        }
+
+        .drama-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--jaune);
+            color: var(--noir);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .drama-content {
+            padding: 1.5rem;
+        }
+
+        .drama-title {
+            color: var(--jaune);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .drama-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        .drama-synopsis {
+            margin-bottom: 1.5rem;
+            color: #ccc;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .drama-synopsis.expanded {
+            -webkit-line-clamp: unset;
+        }
+
+        .drama-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background-color: var(--gris);
+            color: var(--blanc);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .tag.primary {
+            background-color: var(--jaune);
+            color: var(--noir);
+            font-weight: bold;
+        }
+
+        .read-more-btn {
+            background: var(--jaune);
+            color: var(--noir);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 10px 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .read-more-btn:hover {
+            background: var(--jaune-fonce);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .read-more-btn i {
+            transition: transform 0.3s;
+        }
+
+        .read-more-btn.expanded i {
+            transform: rotate(180deg);
+        }
+
+        footer {
+            background-color: var(--noir-clair);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--jaune);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--jaune);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--jaune);
+        }
+
+        .footer ul li ul li a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--blanc);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .footer ul li {
+            position: relative;
+        }
+
+        .footer ul li ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--noir-clair);
+            list-style: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            min-width: 150px;
+            border: 1px solid var(--jaune);
+        }
+
+        .footer ul li ul li {
+            width: 100%;
+        }
+
+        .footer 
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--noir);
+            border-radius: 50%;
+            color: var(--jaune);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--jaune);
+            color: var(--noir);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid var(--gris);
+            color: var(--blanc);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .menu ul {
+                margin-top: 1rem;
+                gap: 20px;
+            }
+
+            .content {
+                margin: 120px 20px;
+                text-align: center;
+            }
+
+            .content h2 {
+                font-size: 2.5rem;
+            }
+
+            .drama-section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+        <nav class="menu">
+                    <div  class="menu-logo">
+        <a href="index.html">THE GRAND THEATER</a>
+        </div>
+        <div class="nav-links">
+            <ul>
+                <li><a href="#films">☰</a>
+                    <ul>
+                        <li><a href="Drama.html">Drame</a></li>
+                        <li><a href="Comedie.html">Comédie</a></li>
+                        <li><a href="Horror.html">Horror</a></li>
+                        <li><a href="Action.html">Action</a></li>
+                        <li><a href="Anime.html">Anime</a></li>
+                    </ul>
+                </li>
+        </nav>
+        </div>
+        <hr>
+    </header>
+
+    <div class="video-container" id="header">
+        <video autoplay muted loop>
+            <source
+                src="V1.mp4"
+                type="video/mp4">
+            Votre navigateur ne supporte pas la balise vidéo.
+        </video>
+        <div class="content">
+            <h2>Titanic</h2>
+            <div class="anime-details">
+                <span class="detail-item">Drama</span>
+                <span class="detail-item">2020</span>
+                <span class="detail-item">2h00min</span>
+                <span class="detail-item">Tous publics</span>
+            </div><br>
+            <p> Titanic raconte l’amour impossible entre Jack et Rose, brisé par le naufrage tragique du paquebot.</p>
+        </div>
+    </div>
+
+    <section class="drama-section">
+        <h2 class="section-title">NOS DRAMA PRÉFÉRÉS</h2>
+        <div class="drama-grid">
+
+            <div class="drama-card">
+                <div class="drama-image">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.34ci4safdtdwA4KoJpd_BgHaK9?cb=ucfimg2&ucfimg=1&w=800&h=1184&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Milan">
+                    <div class="drama-rating">9.0</div>
+                </div>
+                <div class="drama-content">
+                    <h3 class="drame-title">Milan</h3>
+                    <div class="drama-info">
+                        <span>2020</span>
+                        <div class="drama-duration">1h 50 min</div>
+                        <span>prix : 100 dh</span>
+                    </div>
+                    <p class="anime-synopsis" id="synopsis-1">Milan raconte l’histoire d’un homme qui part en Italie pour retrouver sa femme disparue et y rencontre une jeune immigrée qui va bouleverser sa vie. Peu à peu, leur relation se transforme et l’amène à redécouvrir l’amour et lui-même.</p>
+                    <div class="drama-tags">
+                        <span class="tag primary">Animation</span>
+                        <span class="tag">Aventure</span>
+                        <span class="tag">Familiale</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(1)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="drama-card">
+                <div class="drama-image">
+                    <img src="WhatsApp Image 2025-11-22 at 15.19.38.jpeg"
+                        alt="Demon Slayer">
+                    <div class="drama-rating">8.7</div>
+                </div>
+                <div class="drama-content">
+                    <h3 class="drama-title">The Wrath of Man</h3>
+                    <div class="drama-info">
+                        <span>2020</span>
+                        <span>2h22min</span>
+                        <span>prix : 80 dh</span>
+                    </div>
+                    <p class="drama-synopsis" id="synopsis-2">Wrath of Man suit un homme mystérieux qui rejoint une société de transport de fonds après un braquage meurtrier. Très vite, on découvre qu’il cherche en réalité à se venger et qu’il est prêt à tout pour retrouver les responsables.</p>
+                    <div class="drama-tags">
+                        <span class="tag primary">Drama</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(2)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="drama-card">
+                <div class="drama-image">
+                    <img src="WhatsApp Image 2025-12-04 at 22.00.42.jpeg" alt="Death Note">
+                    <div class="drama-rating">8.6</div>
+                </div>
+                <div class="drama-content">
+                    <h3 class="drama-title">The GREEN MILE</h3>
+                    <div class="drama-info">
+                        <span>2007</span>
+                        <span>1h32min</span>
+                        <span>prix : 50 dh</span>
+                    </div>
+                    <p class="drama-synopsis" id="synopsis-3">The Green Mile raconte l’histoire d’un gardien de prison qui découvre qu’un détenu condamné à mort possède un don mystérieux pour guérir et faire le bien. Peu à peu, il réalise que cet homme au cœur pur est peut-être innocent, ce qui bouleverse toutes ses certitudes.</p>
+                    <div class="drama-tags">
+                        <span class="tag primary">Drama</span>
+                        
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(3)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="drama-card">
+                <div class="drama-image">
+                    <img src="WhatsApp Image 2025-12-04 at 22.00.20.jpeg"alt="Titanic">
+                    <div class="drama-rating">9.4</div>
+                </div>
+                <div class="drama-content">
+                    <h3 class="drama-title">Titanic</h3>
+                    <div class="drama-info">
+                        <span>2006</span>
+                        <span>59min</span>
+                        <span>prix : 60 dh</span>
+                    </div>
+                    <p class="drama-synopsis" id="synopsis-4">Titanic raconte la rencontre entre Jack et Rose, deux jeunes issus de mondes opposés, qui tombent amoureux à bord du célèbre paquebot. Leur histoire prend fin tragiquement lorsque le navire coule, laissant un amour inoubliable derrière lui.</p>
+                    <div class="drama-tags">
+                        <span class="tag primary">Drama</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(4)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="drama-card">
+                <div class="drama-image">
+                    <img src="https://alchetron.com/cdn/Forrest-Gump-images-9b852e96-85bf-4f63-9fa3-4fb9570a32e.jpg"
+                        alt="Hunter x Hunter">
+                    <div class="drama-rating">8.7</div>
+                </div>
+                <div class="drama-content">
+                    <h3 class="drama-title">Forrest Gump</h3>
+                    <div class="drama-info">
+                        <span>2013</span>
+                        <span>1h36min</span>
+                        <span>prix : 60 dh</span>
+                    </div>
+                    <p class="drama-synopsis" id="synopsis-5">Forrest Gump raconte la vie extraordinaire d’un homme simple d’esprit mais au cœur pur, qui traverse de grands événements historiques sans jamais perdre sa bonté. Son amour pour Jenny guide tout son parcours, fait d’innocence, de courage et de destin exceptionnel.</p>
+                    <div class="drama-tags">
+                        <span class="tag primary">Drama</span>
+                    </div>
+                    <button class="read-more-btn" onclick="toggleSynopsis(5)">
+                        Voir plus <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>THE GRAND THEATER</h3>
+                <p>L'alliance parfaite entre élégance et énergie pour des créations qui marquent les esprits.</p><br>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">ig</a>
+                    <a href="#" class="social-icon">wh</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>LIENS RAPIDES</h3>
+                <ul class="footer-links">
+                    <li><a href="#header">Accueil</a></li>
+                    <li><a href="#films">Films</a></li>
+                    <li><a href="#trend">Trending</a></li>
+                    <li><a href="#this week">This Week</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>CONTACT</h3>
+                <ul class="footer-links">
+                    <li>123 Rue du Cinéma</li>
+                    <li>40000 Marrakech, Maroc</li>
+                    <li>+212716403072</li>
+                    <li>contact@grandtheater.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 THE GRAND THEATER. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSynopsis(id) {
+            const synopsis = document.getElementById('synopsis-' + id);
+            const button = document.querySelector('button[onclick="toggleSynopsis(' + id + ')"]');
+
+            synopsis.classList.toggle('expanded');
+            button.classList.toggle('expanded');
+
+            if (synopsis.classList.contains('expanded')) {
+                button.innerHTML = 'Voir moins <i class="fas fa-chevron-up"></i>';
+            } else {
+                button.innerHTML = 'Voir plus <i class="fas fa-chevron-down"></i>';
+            }
+        }
+    </script>
+</body>
+
+</html>

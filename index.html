@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+   <title>site web</title>
+ 
+   <style>
+         /* Variables CSS */
+        :root {
+            --primary: #f0bd75;
+            --secondary: #141414;
+            --accent: #f5c518;
+            --text: #ffffff;
+            --text-secondary: #b3b3b3;
+            --card-bg: #181818;
+            --noir:#ffffff ;
+            --noir-clair:#181818 ;
+            --jaune: #f0bd75;
+            --jaune-fonce: #FFA500;
+            --blanc: #ffffff;
+            --gris: #333333;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+  
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color:rgba(5, 5, 46, 0.107);
+              background: linear-gradient(black);
+            
+            line-height: 1.6;
+        }
+
+header {
+    position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  padding-top: 1.5rem 2rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent)
+  
+}
+hr {
+    opacity: 50%;
+} 
+
+
+ 
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  color: #fbfaf7;
+  text-decoration: none;
+  font-weight: bold;
+}
+.menu a:hover{
+    color: #b480083f;
+}
+
+.menu-logo a {
+  color: #a07204;
+  
+  font-size: 30px;
+  border-radius: 5px;
+  
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  max-width: 600px;
+  margin: 150px 50px;
+}
+
+.content h2 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  
+}
+
+.content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+   font-family: Georgia, serif;
+}
+
+.btn {
+  background:#C08B5C;
+  color: rgb(9, 0, 0);
+  padding: 12px 25px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: 0.9s;
+}
+
+.btn:hover {
+  background: #F5C45E;
+}
+
+.menu ul li {
+      position: relative; 
+    }
+.menu ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: transparent;
+      list-style: none;
+      padding: 10px 0;
+      border-radius: 5px;
+      min-width: 150px;
+    }
+    .menu ul li ul li {
+      width: 100%;
+    }
+
+    .menu ul li ul li a {
+      display: block;
+    padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu ul li ul li a:hover {
+      background-color: rgba(247, 201, 16, 0.204);
+      color: #b4920b;
+      border-radius: 9px;
+    }
+    .menu ul li:hover > ul {
+      display: block;
+    }
+        .menu-logo a {
+  color: #a07204;
+  font-family: senzel;
+  font-size: 30px;
+  border-radius: 5px;
+  
+}
+.menu-logo a:hover{
+  color: gold;
+}
+           
+
+        
+    .video-container {
+  position: relative; 
+  height: 100vh; 
+  width: 100%;
+  overflow: hidden; 
+}
+.video-container video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: -1; 
+}
+
+.content {
+  position: relative; 
+  z-index: 1; 
+  text-align: center;
+  padding-top: 20%; 
+  color: white;
+ 
+}
+
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: var(--primary);
+           
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--card-bg);
+        }
+
+       
+
+        /* Section programme */
+        .program-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--card-bg);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background-color: var(--accent);
+        }
+
+        
+
+       
+
+        
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {}
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 60px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 2r;
+                display: flex;
+              
+                justify-content: space-between;
+
+            }
+                    section {
+                padding: 2rem 1rem;
+            }
+
+           
+
+            .slider-arrows {
+                padding: 0 10px;
+            }
+
+            .arrow {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .movie-card {
+                width: 90%;
+            }
+            
+.movies-slider {
+    position: relative;
+    width: 90%;
+    margin: 40px auto;
+    overflow: hidden;
+    color: #fff;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: hsl(47, 60%, 45%);
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+}
+
+.movie-card {
+    flex: 0 0 calc(33.333% - 20px);
+    background: #141414;
+    border-radius: 20px;
+     overflow: hidden;
+    
+    box-shadow: 0 4px 10px rgba(108, 95, 46, 0.5);
+    transition: transform 0.3s;
+    
+    
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.movie-description {
+    font-size: 0.9em;
+    color: #ddd;
+}
+.movie-rating{
+    color:var(--accent);
+}
+
+/* Boutons */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.prev:hover, .next:hover {
+    background: #f5c518;
+    color: #000;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .movie-card {
+        flex: 0 0 calc(50% - 20px);
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-card {
+        flex: 0 0 100%;
+    }
+
+    .movie-poster {
+        height: 250px;
+    }
+}
+
+   
+
+    /* الزر الثابت */
+   .msg-btn{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 28px;
+  border: none;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  z-index: 9999;
+  overflow: visible;
+}
+
+/* Hover effect */
+.msg-btn:hover{
+  background: linear-gradient(gold,black);
+  transform: scale(1.08);
+}
+
+/* Tooltip */
+.msg-btn .tooltip{
+  position: absolute;
+  right: 75px;
+  background: rgba(0,0,0,0.65);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.msg-btn:hover .tooltip{
+  opacity: 1;
+  transform: translateY(-50%) translateX(-4px);
+}
+
+.msg-btn .tooltip::after{
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 10px;
+  height:10px;
+  background: inherit;
+  border-radius: 2px;
+}
+  footer {
+            background-color: var(--noir-clair);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--jaune);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--jaune);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .footer-column{
+          color: var(--text);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--jaune);
+        }
+         .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gris);
+            border-radius: 50%;
+            color: var(--jaune);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--jaune);
+            color: var(--noir);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid var(--gris);
+            color: var(--blanc);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .menu ul {
+                margin-top: 1rem;
+                gap: 20px;
+            }
+          }
+               #trend { padding: 40px; background: #000; }
+
+        #trend h2 { font-size: 2rem; margin-bottom: 20px; color: #f2db8f; }
+
+         swiper-container {
+      width: 100%;
+      height: 100%;
+      padding: 20px 0;
+    }
+
+    swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Solution avec object-fit: contain */
+    .image-container {
+      width: 100%;
+      height: 80%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+    }
+
+    .image-container img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .slide-label {
+      padding: 10px;
+      font-size: 16px;
+      color:var(--text);
+      font-weight: bold;
+      height: 20%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+   </style>
+   
+
+</head>
+<body>
+    <header class="hero">
+        <nav class="menu">
+            <div  class="menu-logo">
+               <a href="index.html" >THE GRAND THEATER</a>
+            </div>
+                  <div class="nav-links">
+              <ul>
+                 <a href="#this week"> this week</a>
+                <li><a href="#films">Films</a>
+                    <ul>
+                          <li><a href="Drama.html">Drama</a></li>
+                          <li><a href="Comedie.html">Comedie</a></li>
+                          <li><a href="Horror.html">Horror</a></li>
+                          <li><a href="Action.html">Action</a></li>
+                          <li><a href="Anime.html">Anime</a></li>
+                
+                    </ul>
+                </li>
+                <a href="#trend">trending</a>
+             </ul>
+            </div>
+            
+        </nav>
+    </header>
+    <div class="video-container" id="header">
+  <video autoplay muted loop>
+    <source src="WhatsApp Video 2025-11-24 at 12.01.54.mp4" type="video/mp4">
+   
+  </video>
+  <div class="content">
+    <h2>AU COEUR DES GRANDES HISTOIRES</h2>
+      <p>Chaque année,THE GRAND THEATER  produit et distribue une douzaine de films qui font battre le coeur des spectateurs.</p>
+      <a href="#films" class="btn">DÉCOUVRIR NOS FILMS</a>
+  </div>
+</div>
+<main id="films">
+        <section id="trend">
+        <h2> Films Trending</h2>
+<swiper-container class="mySwiper" init="false">
+    <swiper-slide>
+      <div class="image-container">
+        <img src="img.jpg" alt="Film 1">
+      </div>
+      <div class="slide-label"> Mulan (1998) <br>🎬 19 juin 1998<br>  Animation • Aventure • Familial • <br> 1h 27 min </div>
+    </swiper-slide>
+    
+    <swiper-slide>
+      <div class="image-container">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.mZrcs24mtDK502nXGd3MyQHaEK?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="The Wrath of Man">
+      </div>
+      <div class="slide-label">Wrath of Man (2021) <br> 🎬 7 mai 2021 <br>  Action • Thriller • Crime •<br> 1h 59 min</div>
+    </swiper-slide>
+    
+    <swiper-slide>
+      <div class="image-container">
+        <img src="https://d.newsweek.com/en/full/1406404/attack-titan-season-3-part-2-how-watch-online-crunchyroll-funimation-start-time.jpg?w=1600&h=900&q=88&f=228e36eeab6ea2637ac0acf3bdb30782" alt="Film 3">
+      </div>
+      <div class="slide-label">Attack on Titan: The Final Season <br>  🎬 7 décembre 2020 <br>  Animation • Action • Drame • Série TV <br> 1h 50 min</div>
+    </swiper-slide>
+    
+    <swiper-slide>
+      <div class="image-container">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.YpLXWIxAqAGjIYGs50K6LgHaEK?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Film 4">
+      </div>
+      <div class="slide-label"> Fast & Furious: Hobbs & Shaw (2019) <br> 🎬 2 août 2019 <br> Action • Aventure •  <br> 2h 17 min </div>
+    </swiper-slide>
+    
+    <swiper-slide>
+      <div class="image-container">
+        <img src="https://m.media-amazon.com/images/M/MV5BY2YxMWEyMjYtMzYxYy00MmZlLTgwNDMtNWU0MmYxYWNhNDRjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Film 5">
+      </div>
+      <div class="slide-label">The Witch (2015 ) <br> 🎬 19 février 2016 <br> Horreur • Drame • Historique <br> 2h 15 min</div>
+    </swiper-slide>
+    
+    <swiper-slide>
+      <div class="image-container">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.DcnidMZXdDSOj4rPmBxH6AHaEK?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Film 6">
+      </div>
+      <div class="slide-label">The Shawshank Redemption (1994) <br> 🎬 23 septembre 1994 <br> Drame • <br> 2h 22 min</div>
+    </swiper-slide>
+  </swiper-container>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
+
+  <script>
+    const swiperEl = document.querySelector('swiper-container')
+    Object.assign(swiperEl, {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      pagination: {
+        clickable: true,
+      },
+      navigation: true,
+      breakpoints: {
+        320: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        640: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        },
+        1400: {
+          slidesPerView: 4,
+          spaceBetween: 40,
+        },
+      },
+    });
+
+    swiperEl.initialize();
+  </script>
+   <section id="this week" class="movies-slider">
+    <h2 class="section-title"> This Week</h2>
+
+    <div class="slider-wrapper">
+        <div class="slider">
+            <!-- Film 1 -->
+            <div class="movie-card">
+                <img src="WhatsApp Image 2025-11-22 at 15.19.38.jpeg" alt="Film 1" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">WRATH OF MAN</h3>
+                    <div class="movie-meta">
+                        <span>Action</span>
+                        <span class="movie-rating">★ 4.2</span>
+                    </div>
+                    <p class="movie-description">Un film brutal et intense centré sur une vengeance froide et inéluctable.</p>
+                    Prix : <span>130dh</span>| Date: <span>5/12/2025</span>
+                </div>
+            </div>
+                 <!-- Film 1 -->
+            <div class="movie-card">
+                <img src="https://wallpapers.com/images/hd/home-alone-pictures-mx0fy3aj8xxdd2fl.jpg" alt="Film 5" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Home Alone</h3>
+                    <div class="movie-meta">
+                        <span>comédie</span>
+                        <span class="movie-rating">★ 4.2</span>
+                    </div>
+                    <p class="movie-description">Un enfant est laissé seul à la maison pendant les vacances et invente des pièges hilarants pour protéger sa maison contre deux cambrioleurs.</p>
+                      Prix :<span>100dh</span>| Date: <span> 01/12/2025</span>
+                </div>
+            </div>
+
+            <!-- Film 2 -->
+            <div class="movie-card">
+                <img src="WhatsApp Image 2025-11-22 at 15.19.37.jpeg" alt="Film 2" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Mama</h3>
+                    <div class="movie-meta">
+                        <span>Drame, Romance</span>
+                        <span class="movie-rating">★ 4.5</span>
+                    </div>
+                    <p class="movie-description">Un drame d'horreur sur la maternité et l'amour filial, poétique et sombre.</p>
+                    Prix: <span>60dh</span>| Date: <span>4/12/2025 </span>
+                </div>
+            </div>
+
+            <!-- Film 3 -->
+            <div class="movie-card">
+                <img src="WhatsApp Image 2025-11-22 at 15.19.41.jpeg" alt="Film 3" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Modern Times</h3>
+                    <div class="movie-meta">
+                        <span>Comédie dramatique</span>
+                        <span class="movie-rating">★ 4.0</span>
+                    </div>
+                    <p class="movie-description">Un chef-d'œuvre intemporel de Chaplin dénonçant la déshumanisation moderne.</p>
+                    Prix :<span>170dh</span> | Date: <span>6/12/2025</span>
+                </div>
+            </div>
+
+            <!-- Film 4 -->
+            <div class="movie-card">
+                <img src="WhatsApp Image 2025-11-24 at 08.33.31.jpeg" alt="Film 4" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">Attack on Titan</h3>
+                    <div class="movie-meta">
+                        <span>Anime – Action, Drame</span>
+                        <span class="movie-rating">★ 4.7</span>
+                    </div>
+                    <p class="movie-description">Une série épique où l’humanité lutte pour sa survie face aux Titans.</p>
+                    Prix:<span>110dh</span> | Date: <span>4/12/2025</span>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flèches navigation -->
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+</section>
+
+
+<script>
+  const slider = document.querySelector('.slider');
+const prev = document.querySelector('.prev');
+const next = document.querySelector('.next');
+let index = 0;
+
+function getVisibleCount() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+}
+
+function updateSlider() {
+    const card = document.querySelector('.movie-card');
+    const cardWidth = card.offsetWidth + 20; // gap = 20px
+    slider.style.transform = `translateX(-${index * cardWidth}px)`;
+}
+
+next.addEventListener('click', () => {
+    const visible = getVisibleCount();
+    if (index < slider.children.length - visible) {
+        index++;
+        updateSlider();
+    }
+});
+
+prev.addEventListener('click', () => {
+    if (index > 0) {
+        index--;
+        updateSlider();
+    }
+});
+
+window.addEventListener('resize', updateSlider);
+
+
+    </script>
+    </main>
+ <footer>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>THE GRAND THEATER</h3>
+                    <p>L'alliance parfaite entre élégance et énergie pour des créations qui marquent les esprits.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                        <a href="#" class="social-icon">wh</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>LIENS RAPIDES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#this week">This Week</a></li>
+                        <li><a href="#films">Films</a></li>
+                        <li><a href="#trend">Trending</a></li>
+                        
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTACT</h3>
+                    <ul class="footer-links">
+                        <li>123 Rue du Cinéma</li>
+                        <li>75000 Paris, France</li>
+                        <li>+33 1 23 45 67 89</li>
+                        <li>contact@grandtheater.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 THE GRAND THEATER. Tous droits réservés.</p>
+            </div>
+        </footer>
+    
+  <button id="openMsgBtn" class="msg-btn" type="button" aria-label="Message">
+    ✉
+    <span class="tooltip">share your thoughts ☺️​📽️</span>
+  </button>
+  <script>
+  document.getElementById("openMsgBtn").addEventListener("click", function () {
+    window.location.href = "openMsgBtn.html"; 
+  });
+</script>
+
+  
+ 
+
+
+   
+
+   
+
+
+</body>
+</html>

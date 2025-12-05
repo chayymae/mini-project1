@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+   <title>site web</title>
+   <link rel="stylesheet" href="stylpr.css">
+   
+<style>
+    /* Variables CSS */
+        :root {
+            --primary: #f0bd75;
+            --secondary: #141414;
+            --accent: #f5c518;
+            --text: #ffffff;
+            --text-secondary: #b3b3b3;
+            --card-bg: #181818;
+            --noir:#ffffff ;
+            --noir-clair:#181818 ;
+            --jaune: #f0bd75;
+            --jaune-fonce: #FFA500;
+            --blanc: #ffffff;
+            --gris: #333333;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+  
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color:rgba(5, 5, 46, 0.107);
+              background: linear-gradient(black);
+            
+            line-height: 1.6;
+        }
+
+header {
+    position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  padding-top: 1.5rem 2rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent)
+  
+}
+hr {
+    opacity: 50%;
+} 
+
+
+ 
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.menu ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+}
+
+.menu a {
+  color: #fbfaf7;
+  text-decoration: none;
+  font-weight: bold;
+}
+.menu a:hover{
+    color: #b480083f;
+}
+
+.menu-logo a {
+  color: #a07204;
+  font-family: senzel;
+  font-size: 30px;
+  border-radius: 5px;
+  
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  max-width: 600px;
+  margin: 150px 50px;
+  
+}
+
+.content h2 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-family: Brush Script MT, Brush Script Std, cursive,sans-serif;
+}
+
+
+
+.btn {
+  background:#C08B5C;
+  color: rgb(9, 0, 0);
+  padding: 12px 25px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: 0.9s;
+  font-family: cursive;
+}
+
+.btn:hover {
+  background: #F5C45E;
+}
+
+.menu ul li {
+      position: relative; 
+    }
+.menu ul li ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: transparent;
+      list-style: none;
+      padding: 10px 0;
+      border-radius: 5px;
+      min-width: 150px;
+    }
+    .menu ul li ul li {
+      width: 100%;
+    }
+
+    .menu ul li ul li a {
+      display: block;
+    padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu ul li ul li a:hover {
+      background-color: rgba(255, 204, 0, 0.2);
+      color: #ffcc00;
+    }
+    .menu ul li:hover > ul {
+      display: block;
+    }
+           
+
+        
+    .video-container {
+  position: relative; 
+  height: 100vh; 
+  width: 100%;
+  overflow: hidden; 
+}
+.video-container video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  z-index: -1; 
+}
+
+.content {
+  position: relative; 
+  z-index: 1; 
+  text-align: center;
+  padding-top: 20%; 
+  color: white; 
+}
+
+ /* Sections de films */
+        section {
+            padding: 4rem 2rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--card-bg);
+        }
+
+       
+
+        /* Section programme */
+        .program-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--card-bg);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background-color: var(--accent);
+        }
+
+        
+
+       
+
+        
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {}
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 60px;
+                position: relative;
+                z-index: 2;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 2r;
+                display: flex;
+              
+                justify-content: space-between;
+
+            }
+                    section {
+                padding: 2rem 1rem;
+            }
+
+           
+
+            .slider-arrows {
+                padding: 0 10px;
+            }
+
+            .arrow {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .movie-card {
+                width: 90%;
+            }
+            
+.movies-slider {
+    position: relative;
+    width: 90%;
+    margin: 40px auto;
+    overflow: hidden;
+    color: #fff;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: hsl(47, 60%, 45%);
+}
+
+.slider {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.5s ease;
+}
+
+.movie-card {
+    flex: 0 0 calc(33.333% - 20px);
+    background: #141414;
+    border-radius: 20px;
+     overflow: hidden;
+    
+    box-shadow: 0 4px 10px rgba(108, 95, 46, 0.5);
+    transition: transform 0.3s;
+    
+    
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.movie-description {
+    font-size: 0.9em;
+    color: #ddd;
+}
+.movie-rating{
+    color:var(--accent);
+}
+
+/* Boutons */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.prev:hover, .next:hover {
+    background: #f5c518;
+    color: #000;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .movie-card {
+        flex: 0 0 calc(50% - 20px);
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-card {
+        flex: 0 0 100%;
+    }
+
+    .movie-poster {
+        height: 250px;
+    }
+}
+
+   
+
+    /* الزر الثابت */
+   .msg-btn{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 28px;
+  border: none;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  z-index: 9999;
+  overflow: visible;
+}
+
+/* Hover effect */
+.msg-btn:hover{
+  background: linear-gradient(gold,black);
+  transform: scale(1.08);
+}
+
+/* Tooltip */
+.msg-btn .tooltip{
+  position: absolute;
+  right: 75px;
+  background: rgba(0,0,0,0.65);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.msg-btn:hover .tooltip{
+  opacity: 1;
+  transform: translateY(-50%) translateX(-4px);
+}
+
+.msg-btn .tooltip::after{
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 10px;
+  height:10px;
+  background: inherit;
+  border-radius: 2px;
+}
+  footer {
+            background-color: var(--noir-clair);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--jaune);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--jaune);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        .footer-column{
+          color: var(--text);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--jaune);
+        }
+         .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gris);
+            border-radius: 50%;
+            color: var(--jaune);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--jaune);
+            color: var(--noir);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid var(--gris);
+            color: var(--blanc);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .menu ul {
+                margin-top: 1rem;
+                gap: 20px;
+            }
+          }
+          .animes-section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--jaune);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--jaune);
+            margin: 0.5rem auto;
+        }
+
+        .animes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .anime-card {
+            background-color: var(--noir-clair);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--gris);
+        }
+
+        .anime-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.2);
+            border-color: var(--jaune);
+        }
+
+        .anime-image {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .anime-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .anime-card:hover .anime-image img {
+            transform: scale(1.1);
+        }
+
+        .anime-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--jaune);
+            color: var(--noir);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .anime-content {
+            padding: 1.5rem;
+        }
+
+        .anime-title {
+            color: var(--jaune);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .anime-info {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--jaune);
+            color: var(--noir);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #090000;
+        }
+
+        .anime-synopsis {
+            margin-bottom: 1.5rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .anime-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            display: flex;
+            justify-content: space-between;
+            background-color: var(--gris);
+            color: var(--blanc);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .tag.primary {
+            background-color: var(--jaune);
+            color: var(--noir);
+            font-weight: bold;
+        }
+        .tag.primary span{
+            color: #490202;
+        }
+</style>
+</head>
+<body>
+    <header class="hero">
+        <nav class="menu">
+            <div  class="menu-logo">
+               <a href="index.html" >THE GRAND THEATER</a>
+            </div>
+                  <div class="nav-links">
+              <ul>
+                <li><a href="#films">☰   </a>
+                    <ul>
+                          <li><a href="Drama.html">Drama</a></li>
+                          <li><a href="Comedie.html">Comedie</a></li>
+                          <li><a href="Horror.html">Horror</a></li>
+                          <li><a href="Action.html">Action</a></li>
+                          <li><a href="Anime.html">Anime</a></li>
+                
+                    </ul>
+                </li>
+               
+             </ul>
+            </div>
+            
+        </nav>
+    </header>
+    <div class="video-container" id="header">
+  <video autoplay muted loop>
+    <source src="WhatsApp Video 2025-12-02 at 09.59.28.mp4" type="video/mp4">
+   
+  </video>
+  <div class="content">
+    <h2>Welcome to the side of shadows</h2>
+      <a href="#films" class="btn">entre if you're not afraid of the dark</a>
+  </div>
+</div>
+ <section class="animes-section" id="films">
+            <h2 class="section-title">OUR HORROR films</h2>
+            <div class="animes-grid">
+
+                <div class="anime-card">
+                    <div class="anime-image">
+                        <img src="1.jpeg" alt="Attack on Titan">
+                        <div class="anime-rating">9.0</div>
+                    </div>
+                    <div class="anime-content">
+                        <h3 class="anime-title">THE NUN</h3>
+                        <div class="tag primary">
+                            <span>soon</span>
+                           
+                             <span>prix : 100 dh</span>
+                        </div>
+                        <p class="anime-synopsis">Lorsqu'une jeune nonne se suicide dans une abbaye roumaine,
+                             la stupéfaction est totale dans l'Église catholique. Le Vatican missionne aussitôt un prêtre au passé trouble et une novice pour mener l'enquête.
+                             Rie force maléfique qui bouscule leur foi et menace de détruire leur âme. </p>
+                        <div class="anime-tags">
+                            <span class="tag primary">horror</span>
+                            <span class="tag">Drame</span>
+                            <span class="tag">Fantasy</span>
+                        </div>
+                       
+                    </div>
+                </div>
+
+                <div class="anime-card">
+                    <div class="anime-image">
+                        <img src="2.jpeg"
+                            alt="Demon Slayer">
+                        <div class="anime-rating">8.7</div>
+                    </div>
+                    <div class="anime-content">
+                        <h3 class="anime-title">THE WITCH</h3>
+                        <div class="tag primary">
+                            <span>12/01/2024</span>
+                            <span>prix : 100 dh</span>
+                        </div>
+                        <p class="anime-synopsis">Nouvelle-Angleterre, 1630 : William et Katherine, un couple dévot,
+                             s'établit à la limite de la civilisation,
+                              essayant de cultiver un lopin de terre au milieu d'une étendue encore sauvage.</p>
+                        <div class="anime-tags">
+                            <span class="tag primary">Action</span>
+                            <span class="tag">Fantasy</span>
+                            <span class="tag">Aventure</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="anime-card">
+                    <div class="anime-image">
+                        <img src="3.jpeg" alt="Death Note">
+                        <div class="anime-rating">8.6</div>
+                    </div>
+                    <div class="anime-content">
+                        <h3 class="anime-title">BLACK PHONE</h3>
+                        <div class="tag primary">
+                            <span>22/04/2026</span>
+                             <span>prix : 100 dh</span>
+                        </div>
+                        <p class="anime-synopsis"> William et Katherine, un couple dévot, 
+                            s'établit à la limite de la civilisation,
+                             essayant de cultiver un lopin de terre au milieu d'une étendue encore sauvage</p>
+                        <div class="anime-tags">
+                            <span class="tag primary">Mystère</span>
+                            <span class="tag">Psychologique</span>
+                            <span class="tag">horror</span>
+                        </div>
+                       
+                    </div>
+                </div>
+
+                <div class="anime-card">
+                    <div class="anime-image">
+                        <img src="4.jpeg"
+                            alt="My Hero Academia">
+                        <div class="anime-rating">8.4</div>
+                    </div>
+                    <div class="anime-content">
+                        <h3 class="anime-title">Trick R Treat</h3>
+                        <div class="tag primary">
+                            <span>20/6/2025</span>
+                            <span>prix : 100 dh</span>
+                        </div>
+                        <p class="anime-synopsis">Des histoires entremêlées démontrent qu'il vaut mieux ne pas oublier certaines traditions,
+                             alors que les habitants d'une petite ville appelée Warren Valley
+                              sont confrontés à de vrais fantômes et gobelins à l'occasion de l'Halloween</p>
+                        <div class="anime-tags">
+                            <span class="tag primary">horror</span>
+                            <span class="tag">action</span>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="anime-card">
+                    <div class="anime-image">
+                        <img src="5.jpeg"
+                            alt="One Punch Man">
+                        <div class="anime-rating">8.7</div>
+                    </div>
+                    <div class="anime-content">
+                        <h3 class="anime-title">wrong turn</h3>
+                        <div class="tag primary">
+                            <span>soon</span>
+                            <span>prix : 100 dh</span>
+                        </div>
+                        <p class="anime-synopsis">Sur une autoroute de Virginie, un accident paralyse totalement la circulation. Chris quitte l'autoroute et s'engage dans un chemin de terre pour tenter de contourner l'embouteillage. Alors qu'il s'enfonce à vive allure dans la forêt, il heurte violemment une voiture bloquée au milieu de la route. 
+                            Ses jeunes occupants partaient camper pour le week-end lorsque les pneus de leur Range Rover ont étrangement éclaté.</p>
+                        <div class="anime-tags">
+                            <span class="tag primary">horror</span>
+                            
+                            <span class="tag">Mystère</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+ <footer>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>THE GRAND THEATER</h3>
+                    <p>L'alliance parfaite entre élégance et énergie pour des créations qui marquent les esprits.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                        <a href="#" class="social-icon">ig</a>
+                        <a href="#" class="social-icon">wh</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>LIENS RAPIDES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#header">Accueil</a></li>
+                        <li><a href="#films">Films</a></li>
+                        <li><a href="#trend">Trending</a></li>
+                        <li><a href="#this week">This Week</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>CONTACT</h3>
+                    <ul class="footer-links">
+                        <li>123 Rue du Cinéma</li>
+                        <li>75000 Paris, France</li>
+                        <li>+33 1 23 45 67 89</li>
+                        <li>contact@grandtheater.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 THE GRAND THEATER. Tous droits réservés.</p>
+            </div>
+        </footer>
+    
+  <button id="openMsgBtn" class="msg-btn" type="button" aria-label="Message">
+    ✉
+    <span class="tooltip">share your thoughts ☺️​📽️</span>
+  </button>
+  <script>
+  document.getElementById("openMsgBtn").addEventListener("click", function () {
+    window.location.href = "form2.html"; 
+  });
+</script>
+
+  
+ 
+
+
+   
+
+   
+
+
+</body>
+</html>
